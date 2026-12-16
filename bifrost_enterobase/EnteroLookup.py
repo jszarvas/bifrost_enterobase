@@ -25,7 +25,9 @@ def get_token(address):
 
 
 def get_serotype(token, ST):
-    address = "https://enterobase.warwick.ac.uk/api/v2.0/senterica/MLST_Achtman/sts?st_id={}&sts?show_alleles=true&limit=5".format(
+    ENTEROBASE_SERVER = os.environ.get("ENTEROBASE_SERVER")
+    address = "{}/api/v3_0/senterica/MLST_Achtman/sts?st_id={}&sts?show_alleles=true&limit=5".format(
+        ENTEROBASE_SERVER,
         ST
     )
     cmd = [
@@ -64,7 +66,7 @@ def get_serotype_from_enterobase(ST):
     ENTEROBASE_PASSWORD = os.environ.get("ENTEROBASE_PASSWORD")
     ENTEROBASE_SERVER = os.environ.get("ENTEROBASE_SERVER")
 
-    address = "%s/api/v2.0/login?username=%s&password=%s" % (
+    address = "%s/api/v3_0/login?username=%s&password=%s" % (
         ENTEROBASE_SERVER,
         ENTEROBASE_USERNAME,
         ENTEROBASE_PASSWORD,
